@@ -54,9 +54,22 @@ pour que vous sachiez ce que vaut vraiment le mot de passe que vous êtes en tra
 - Interface sombre « coffre-fort », widgets dessinés à la main, effet de déchiffrement
   à chaque génération
 
-## Installation
+## Démarrer
 
-Aucune dépendance : **Python 3.8+** avec tkinter, inclus dans l'installateur officiel.
+> **Windows — la façon la plus simple**
+>
+> 1. [**Télécharger le projet en ZIP**](https://github.com/KryzenDev/mdp-lock/archive/refs/heads/main.zip)
+> 2. Faire un clic droit sur le ZIP → **Extraire tout**
+> 3. Double-cliquer sur **`LANCER MDP LOCK.bat`**
+>
+> C'est tout. Si Python manque sur la machine, le lanceur vous le dit et vous propose
+> d'ouvrir la page de téléchargement — il n'échoue jamais en silence.
+
+Prérequis : **Python 3.8+** avec tkinter, inclus dans l'installateur officiel de
+[python.org](https://www.python.org/downloads/). Aucune autre dépendance.
+
+<details>
+<summary>Lancer en ligne de commande (Windows, macOS, Linux)</summary>
 
 ```bash
 git clone https://github.com/KryzenDev/mdp-lock.git
@@ -64,29 +77,21 @@ cd mdp-lock
 python mdp_lock.py
 ```
 
-Sous Windows, vous pouvez aussi double-cliquer sur **`Lancer MDP Lock.bat`** : l'app
-s'ouvre sans fenêtre de console.
-
-### Un raccourci avec le logo en icône
-
-Un fichier `.bat` ne peut pas porter d'icône personnalisée — Windows lui impose toujours
-l'icône générique des fichiers de commandes. Pour obtenir un lanceur avec le logo :
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools\creer_raccourci.ps1
-```
-
-Cela crée un **`MDP Lock.lnk`** à la racine du projet, icône du cadenas comprise. Le
-raccourci contient des chemins absolus, il est donc généré localement plutôt que
-versionné (et ignoré par git). Copiez-le où vous voulez : bureau, menu Démarrer,
-barre des tâches.
+Sur Linux, si tkinter manque : `sudo apt install python3-tk`
+</details>
 
 <details>
-<summary>Linux : si tkinter manque</summary>
+<summary>Obtenir un lanceur avec le logo en icône</summary>
 
-```bash
-sudo apt install python3-tk
-```
+Un fichier `.bat` ne peut pas porter d'icône personnalisée — Windows lui impose toujours
+l'icône générique des fichiers de commandes. Un raccourci, si.
+
+Double-cliquez sur **`tools\Creer un raccourci avec l'icone.bat`** : cela crée un
+**`MDP Lock.lnk`** à la racine du projet, cadenas compris. Copiez-le où vous voulez —
+Bureau, menu Démarrer, barre des tâches.
+
+Le raccourci stocke des chemins absolus : il est donc généré chez vous plutôt que
+versionné, et il faut le recréer si vous déplacez le dossier.
 </details>
 
 ## Raccourcis clavier
@@ -101,12 +106,13 @@ sudo apt install python3-tk
 
 ```
 mdp-lock/
+├── LANCER MDP LOCK.bat         # ← le fichier à double-cliquer
 ├── mdp_lock.py                 # l'application complète, un seul fichier
-├── Lancer MDP Lock.bat         # lanceur Windows sans console
 ├── assets/                     # logo, icône, capture d'écran
 └── tools/
-    ├── make_logo.py            # régénère le logo (nécessite Pillow, hors app)
-    └── creer_raccourci.ps1     # crée le raccourci Windows avec l'icône
+    ├── Creer un raccourci avec l'icone.bat
+    ├── creer_raccourci.ps1     # crée le raccourci Windows avec l'icône
+    └── make_logo.py            # régénère le logo (nécessite Pillow, hors app)
 ```
 
 Le logo est généré par script et versionné. Pour le modifier :
