@@ -16,6 +16,10 @@ dist/
 .idea/
 *.swp
 
+# Raccourci Windows genere localement : il contient des chemins absolus
+# (voir tools/creer_raccourci.ps1)
+*.lnk
+
 # Systeme
 Thumbs.db
 desktop.ini

@@ -67,6 +67,20 @@ python mdp_lock.py
 Sous Windows, vous pouvez aussi double-cliquer sur **`Lancer MDP Lock.bat`** : l'app
 s'ouvre sans fenêtre de console.
 
+### Un raccourci avec le logo en icône
+
+Un fichier `.bat` ne peut pas porter d'icône personnalisée — Windows lui impose toujours
+l'icône générique des fichiers de commandes. Pour obtenir un lanceur avec le logo :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\creer_raccourci.ps1
+```
+
+Cela crée un **`MDP Lock.lnk`** à la racine du projet, icône du cadenas comprise. Le
+raccourci contient des chemins absolus, il est donc généré localement plutôt que
+versionné (et ignoré par git). Copiez-le où vous voulez : bureau, menu Démarrer,
+barre des tâches.
+
 <details>
 <summary>Linux : si tkinter manque</summary>
 
@@ -87,10 +101,12 @@ sudo apt install python3-tk
 
 ```
 mdp-lock/
-├── mdp_lock.py           # l'application complète, un seul fichier
-├── Lancer MDP Lock.bat   # lanceur Windows sans console
-├── assets/               # logo, icône, capture d'écran
-└── tools/make_logo.py    # régénère le logo (nécessite Pillow, hors app)
+├── mdp_lock.py                 # l'application complète, un seul fichier
+├── Lancer MDP Lock.bat         # lanceur Windows sans console
+├── assets/                     # logo, icône, capture d'écran
+└── tools/
+    ├── make_logo.py            # régénère le logo (nécessite Pillow, hors app)
+    └── creer_raccourci.ps1     # crée le raccourci Windows avec l'icône
 ```
 
 Le logo est généré par script et versionné. Pour le modifier :
