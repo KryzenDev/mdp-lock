@@ -1,0 +1,9 @@
+# Normalise les fins de ligne dans le depot
+* text=auto eol=lf
+
+# Le .bat doit garder des fins de ligne Windows
+*.bat text eol=crlf
+
+# Binaires : jamais de conversion
+*.png binary
+*.ico binary
